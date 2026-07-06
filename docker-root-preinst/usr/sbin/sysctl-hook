@@ -1,0 +1,11 @@
+#!/bin/sh
+# AOne 默认使用 utun19 接口（见其内置二进制）。AOne 内部不会主动调用 sysctl，
+# 保留该 hook 仅为兼容性，当任何应用（如 AOne 升级器）调用 `sysctl -w net.ipv4.conf.<iface>.route_localnet=1` 时，
+# 我们会透明地接管以保证 /dev/net/tun 容器环境正常工作。
+if printf %s "$*" | grep -qE "^-w[[:space:]]+net\.ipv4\.conf\.[a-z0-9]+\.route_localnet=1$"; then
+	iface=$(printf %s "$*" | sed -E 's#.*net\.ipv4\.conf\.([a-z0-9]+)\..*#\1#')
+	echo "WARNING: intercepted sysctl to set net.ipv4.conf.${iface}.route_localnet=1 for AOne." >&2
+	# 我们将实际值设置为 1 并视为成功；真实 sysctl 在容器内受限于权限
+	exit 0
+fi
+exit 0

@@ -1,0 +1,38 @@
+#!/bin/sh
+# AOne 的 daemon 同样需要让 getlogin 返回非 root 才能启动 54631 等 http 服务。
+# 当二进制调用 loginctl 获取会话/用户时，我们回写一个固定的"普通用户"信息。
+# 同时让 AOne 的 sudo 等工具走 fake-hwaddr 时不被根 mac 地址识别失败。
+# AOne 仍由 systemd 启动会调用 loginctl 来发现非 root 用户。
+if [ ! -e /home/chinatelecom ]; then
+	useradd chinatelecom --home-dir /home/chinatelecom --uid 1234 -m
+fi
+if [ "$*" = "--no-legend list-sessions" ]; then
+        echo 10644 1234 chinatelecom seat0
+        exit 0
+fi
+if [ "$1" = show-session ]; then
+	echo "Id=10644
+User=1234
+Name=chinatelecom
+Timestamp=Mon 2023-03-06 14:52:44 CST
+TimestampMonotonic=1097012996679
+VTNr=7
+Seat=seat0
+Display=:1
+Remote=no
+Service=sddm
+Desktop=KDE
+Scope=session-10644.scope
+Leader=2268286
+Audit=10644
+Type=x11
+Class=user
+Active=yes
+State=active
+IdleHint=no
+IdleSinceHint=0
+IdleSinceHintMonotonic=0
+LockedHint=no"
+        exit 0
+fi
+exit 1

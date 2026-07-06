@@ -1,0 +1,19 @@
+version: '2'
+services:
+    aone:
+        image: docker-aone:2.28.3 # 2.28.3 ...
+        devices:
+          - /dev/net/tun
+        cap_add:
+          - NET_ADMIN
+        volumes:
+          - $HOME/.aone-data:/root
+        environment:
+          - URLWIN=1
+          - PASSWORD=xxxx
+        ports:
+          - "127.0.0.1:5901:5901"
+          - "127.0.0.1:1080:1080"
+          - "127.0.0.1:8888:8888"
+        sysctls:
+          - net.ipv4.conf.default.route_localnet=1
