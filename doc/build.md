@@ -36,17 +36,17 @@ AOne 客户端在容器中不依赖 EasyConnect 等命令行工具，也未使�
 ### 带 VNC 服务端
 
 ``` bash
-git clone https://github.com/hagb/docker-aone.git
+git clone https://github.com/openfree-x/docker-aone.git
 cd docker-aone
-docker image build $(cat build-args/aone-2.28.3-amd64.txt) -f Dockerfile.build -t hagb/docker-aone:build .
-docker image build $(cat build-args/aone-2.28.3-amd64.txt) --tag hagb/docker-aone:2.28.3 -f Dockerfile .
+docker image build $(cat build-args/aone-2.28.3-amd64.txt) -f Dockerfile.build -t openfree-x/docker-aone:build .
+docker image build $(cat build-args/aone-2.28.3-amd64.txt) --tag openfree-x/docker-aone:2.28.3 -f Dockerfile .
 ```
 
 `build-args/aone-2.28.3-amd64.txt` 中默认 `VPN_URL=./aone-pack/20260415004354-AOne-2.28.3-Ubuntu-X64-release-20260413181101.deb`。
 也可使用 HTTP(S) 链接代替：
 
 ```bash
-docker image build --build-arg VPN_URL=https://your-mirror/aone.deb -f Dockerfile -t hagb/docker-aone:2.28.3 .
+docker image build --build-arg VPN_URL=https://your-mirror/aone.deb -f Dockerfile -t openfree-x/docker-aone:2.28.3 .
 ```
 
 ### 构建带有 chromium 的 VNC 镜像
@@ -54,8 +54,8 @@ docker image build --build-arg VPN_URL=https://your-mirror/aone.deb -f Dockerfil
 (使用本机代理)
 
 ```bash
-git clone https://github.com/hagb/docker-aone.git
+git clone https://github.com/openfree-x/docker-aone.git
 cd docker-aone
-docker image build --network host $(cat build-args/aone-2.28.3-amd64.txt) --build-arg http_proxy=${http_proxy} --build-arg https_proxy=${https_proxy} --build-arg MIRROR_URL="http://mirrors.ustc.edu.cn/debian/" -f Dockerfile.build -t hagb/docker-aone:build .
-docker image build --network host $(cat build-args/aone-2.28.3-amd64.txt) --build-arg http_proxy=${http_proxy} --build-arg https_proxy=${https_proxy} --build-arg CHROMIUM=1 --build-arg MIRROR_URL="http://mirrors.ustc.edu.cn/debian/" -f Dockerfile -t hagb/docker-aone:chromium .
+docker image build --network host $(cat build-args/aone-2.28.3-amd64.txt) --build-arg http_proxy=${http_proxy} --build-arg https_proxy=${https_proxy} --build-arg MIRROR_URL="http://mirrors.ustc.edu.cn/debian/" -f Dockerfile.build -t openfree-x/docker-aone:build .
+docker image build --network host $(cat build-args/aone-2.28.3-amd64.txt) --build-arg http_proxy=${http_proxy} --build-arg https_proxy=${https_proxy} --build-arg CHROMIUM=1 --build-arg MIRROR_URL="http://mirrors.ustc.edu.cn/debian/" -f Dockerfile -t openfree-x/docker-aone:chromium .
 ```

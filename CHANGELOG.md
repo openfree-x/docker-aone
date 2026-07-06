@@ -52,7 +52,7 @@
 - `doc/faq.md`：EasyConnect 错误信息替换为 AOne 错误信息；`utun7` / `54530` 替换为 `utun19` / AOne web 端口
 - `doc/route.md`：错误信息与链接地址更新为 AOne
 - `doc/development.md`：项目结构图重画；删除 EasyConnect 相关说明
-- `docker-compose.yml`：镜像名 `hagb/docker-easyconnect:7.6.7` → `hagb/docker-aone:2.28.3`，数据卷 `$HOME/.ecdata` → `$HOME/.aone-data`，增加 `sysctls: net.ipv4.conf.default.route_localnet=1`
+- `docker-compose.yml`：镜像名 `hagb/docker-easyconnect:7.6.7` → `openfreex/docker-aone:2.28.3`，数据卷 `$HOME/.ecdata` → `$HOME/.aone-data`，增加 `sysctls: net.ipv4.conf.default.route_localnet=1`
 
 ### 行为变更
 

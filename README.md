@@ -21,7 +21,7 @@
 ### 图形界面版 AOne（amd64 架构）
 
 1. [安装Docker并运行](https://docs.docker.com/get-docker/)；
-2. 在终端输入：`docker run --rm --device /dev/net/tun --cap-add NET_ADMIN -ti -e PASSWORD=xxxx -e URLWIN=1 -v $HOME/.aone-data:/root -p 127.0.0.1:5901:5901 -p 127.0.0.1:1080:1080 -p 127.0.0.1:8888:8888 --sysctl net.ipv4.conf.default.route_localnet=1 hagb/docker-aone:2.28.3`（末尾 AOne 版本号 `2.28.3` 请根据实际情况修改）；
+2. 在终端输入：`docker run --rm --device /dev/net/tun --cap-add NET_ADMIN -ti -e PASSWORD=xxxx -e URLWIN=1 -v $HOME/.aone-data:/root -p 127.0.0.1:5901:5901 -p 127.0.0.1:1080:1080 -p 127.0.0.1:8888:8888 --sysctl net.ipv4.conf.default.route_localnet=1 openfreex/docker-aone:2.28.3`（末尾 AOne 版本号 `2.28.3` 请根据实际情况修改）；
 3. 使用 vnc 客户端连接 vnc，地址：`127.0.0.1`，端口：`5901`，密码：`xxxx`；
 4. 成功连上后你应该能看到 AOne 的登录窗口；若需要 web 登录，在宿主机的浏览器打开 AOne 弹出的网址登录即可；
 5. 若必须经过 web 界面登录，你可以使用内置 chromium 版镜像，启动命令需加上 `-e CHROMIUM=1`，详见 [构建带有chromium的VNC镜像](doc/build.md#构建带有-chromium-的-VNC-镜像)。
@@ -31,7 +31,7 @@
 ### 从 Docker Hub 上直接获取：
 
 ```
-docker pull hagb/docker-aone:TAG
+docker pull openfreex/docker-aone:TAG
 ```
 
 其中 TAG 可以是如下值（不带 VNC 服务端的 image 比带 VNC 服务端的 image 小）：

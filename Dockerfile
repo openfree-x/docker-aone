@@ -40,7 +40,7 @@ VOLUME /root/ /opt/AOne/resources/logs/
 
 CMD ["start.sh"]
 
-#docker build --network=host -t swr.cn-north-1.myhuaweicloud.com/base-k8s/hagb/docker-aone:V2.28.3 . --build-arg VPN_URL=https://example.com/aone.deb
+#docker build --network=host -t swr.cn-north-1.myhuaweicloud.com/base-k8s/openfree-x/docker-aone:V2.28.3 . --build-arg VPN_URL=https://example.com/aone.deb
 #docker run --device /dev/net/tun --cap-add NET_ADMIN -itd -e PASSWORD=xxxx -e URLWIN=1 -v $HOME/.aone-data:/root -p 5901:5901 -p 1080:1080 -p 8888:8888 --sysctl net.ipv4.conf.default.route_localnet=1 --name aone-container swr.cn-north-1.myhuaweicloud.com/base-k8s/openfree-x/docker-aone:2.28.3
-#docker image build $(cat build-args/aone-2.28.3-amd64.txt) -f Dockerfile.build -t hagb/docker-aone:build .
-#docker image build $(cat build-args/aone-2.28.3-amd64.txt) --tag hagb/docker-aone:2.28.3 -f Dockerfile .
+#docker image build $(cat build-args/aone-2.28.3-amd64.txt) -f Dockerfile.build -t openfree-x/docker-aone:build .
+#docker image build $(cat build-args/aone-2.28.3-amd64.txt) --tag openfree-x/docker-aone:2.28.3 -f Dockerfile .

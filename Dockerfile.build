@@ -51,4 +51,4 @@ RUN cd /tmp/src/ && \
       * ) printf "Not a vaild value of NOVNC_METHOD: %s\n" "${NOVNC_METHOD}" >&2 && false ;; \
     esac && ln -s novnc-${NOVNC_METHOD}.sh /results/novnc/usr/local/bin/novnc
 
-# docker build -f Dockerfile.build --network=host -t swr.cn-north-1.myhuaweicloud.com/base-k8s/hagb/docker-aone:build .
+# docker build -f Dockerfile.build --network=host -t swr.cn-north-1.myhuaweicloud.com/base-k8s/openfree-x/docker-aone:build .

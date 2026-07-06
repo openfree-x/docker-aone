@@ -127,7 +127,7 @@ AOne 客户端基于包内嵌入的 Electron 与 Chromium 框架构建，deb 包
 
 ``` bash
 xhost +LOCAL:root
-docker run --rm --device /dev/net/tun --cap-add NET_ADMIN -ti -v /tmp/.X11-unix:/tmp/.X11-unix -v $HOME/.Xauthority:/root/.Xauthority -e EXIT=1 -e DISPLAY=$DISPLAY -e URLWIN=1 -e TYPE=x11 -v $HOME/.aone-data:/root -p 127.0.0.1:1080:1080 -p 127.0.0.1:8888:8888 --sysctl net.ipv4.conf.default.route_localnet=1 hagb/docker-aone:2.28.3
+docker run --rm --device /dev/net/tun --cap-add NET_ADMIN -ti -v /tmp/.X11-unix:/tmp/.X11-unix -v $HOME/.Xauthority:/root/.Xauthority -e EXIT=1 -e DISPLAY=$DISPLAY -e URLWIN=1 -e TYPE=x11 -v $HOME/.aone-data:/root -p 127.0.0.1:1080:1080 -p 127.0.0.1:8888:8888 --sysctl net.ipv4.conf.default.route_localnet=1 openfree-x/docker-aone:2.28.3
 xhost -LOCAL:root
 ```
 
@@ -136,5 +136,5 @@ xhost -LOCAL:root
 客户端退出会自动重启，VNC 服务器在`127.0.0.1:5901`（`-p 127.0.0.1:5901:5901`），密码为`xxxx`（`-e PASSWORD=xxxx`）。
 
 ``` bash
-docker run --rm --device /dev/net/tun --cap-add NET_ADMIN -ti -e PASSWORD=xxxx -v $HOME/.aone-data:/root -p 127.0.0.1:5901:5901 -p 127.0.0.1:1080:1080 -p 127.0.0.1:8888:8888 --sysctl net.ipv4.conf.default.route_localnet=1 hagb/docker-aone:2.28.3
+docker run --rm --device /dev/net/tun --cap-add NET_ADMIN -ti -e PASSWORD=xxxx -v $HOME/.aone-data:/root -p 127.0.0.1:5901:5901 -p 127.0.0.1:1080:1080 -p 127.0.0.1:8888:8888 --sysctl net.ipv4.conf.default.route_localnet=1 openfree-x/docker-aone:2.28.3
 ```
